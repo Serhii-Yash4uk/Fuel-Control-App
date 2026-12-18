@@ -1,6 +1,10 @@
 export const parseConnectedTankIds = (value) => {
-  if (Array.isArray(value)) return value;
-  if (!value) return [];
+  if (Array.isArray(value)) {
+    return value;
+  }
+  if (!value) {
+    return [];
+  }
 
   try {
     const ids = JSON.parse(value);

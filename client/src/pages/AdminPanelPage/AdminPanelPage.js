@@ -96,7 +96,9 @@ export const AdminPanelPage = () => {
 
   useEffect(() => {
     const config = CONSTANTS.adminEntities[currentTab];
-    if (config && config.fetch) dispatch(config.fetch());
+    if (config && config.fetch) {
+      dispatch(config.fetch());
+    }
   }, [currentTab, dispatch]);
 
   useEffect(() => {

@@ -80,7 +80,7 @@ export const HomePage = () => {
     })),
   });
 
-  if (initializedUser && !containsAnyRole)
+  if (initializedUser && !containsAnyRole) {
     return (
       <ErrorAlert
         title={userError}
@@ -91,6 +91,7 @@ export const HomePage = () => {
         transform='translateX(-50%)'
       />
     );
+  }
 
   return (
     <Flex direction='column' gap={4} alignItems='center'>

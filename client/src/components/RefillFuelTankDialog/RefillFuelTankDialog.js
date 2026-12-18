@@ -62,9 +62,15 @@ export const RefillFuelTankDialog = ({
   });
 
   const getLitersError = (value) => {
-    if (value === '' || value === undefined) return REQUIRED_ERR;
-    if (!/^\d+$/.test(value)) return ONLY_INTEGER_ERR;
-    if (Number(value) <= 0) return BIGGER_THEN_ZERO_ERR;
+    if (value === '' || value === undefined) {
+      return REQUIRED_ERR;
+    }
+    if (!/^\d+$/.test(value)) {
+      return ONLY_INTEGER_ERR;
+    }
+    if (Number(value) <= 0) {
+      return BIGGER_THEN_ZERO_ERR;
+    }
     return '';
   };
 

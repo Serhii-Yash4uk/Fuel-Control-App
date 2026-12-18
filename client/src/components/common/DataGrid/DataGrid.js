@@ -62,8 +62,12 @@ export const DataGrid = ({
             bValue = Number(bValue);
           }
         }
-        if (aValue < bValue) return sortDirection === 'asc' ? -1 : 1;
-        if (aValue > bValue) return sortDirection === 'asc' ? 1 : -1;
+        if (aValue < bValue) {
+          return sortDirection === 'asc' ? -1 : 1;
+        }
+        if (aValue > bValue) {
+          return sortDirection === 'asc' ? 1 : -1;
+        }
         return 0;
       });
     }
@@ -78,7 +82,9 @@ export const DataGrid = ({
   const pageCount = Math.max(Math.ceil(sortedData.length / pageSize), 1);
 
   useEffect(() => {
-    if (currentPage > pageCount) setCurrentPage(pageCount);
+    if (currentPage > pageCount) {
+      setCurrentPage(pageCount);
+    }
   }, [currentPage, pageCount, setCurrentPage]);
 
   useEffect(() => {

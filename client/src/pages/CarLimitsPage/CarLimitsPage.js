@@ -103,7 +103,9 @@ export const CarLimitsPage = () => {
 
   const handleEdit = (rId) => {
     const currentRow = carLimits.find(({ id }) => id === rId);
-    if (!currentRow) return;
+    if (!currentRow) {
+      return;
+    }
 
     setEditForm({ ...currentRow });
     setIsEditDialogOpen(true);
@@ -153,7 +155,7 @@ export const CarLimitsPage = () => {
 
   const containsAnyRole = hasRole(role, ['accountant', 'admin', 'fueler']);
 
-  if (initializedUser && !containsAnyRole)
+  if (initializedUser && !containsAnyRole) {
     return (
       <ErrorAlert
         title={userError}
@@ -164,6 +166,7 @@ export const CarLimitsPage = () => {
         transform='translateX(-50%)'
       />
     );
+  }
 
   return (
     <Box>

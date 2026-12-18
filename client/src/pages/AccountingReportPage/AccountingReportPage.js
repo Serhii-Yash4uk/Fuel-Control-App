@@ -96,7 +96,9 @@ export const AccountingReportPage = () => {
 
   useEffect(() => {
     const [start, end] = dateRange;
-    if (start && !end) return;
+    if (start && !end) {
+      return;
+    }
 
     const [startTimestamp, endTimestamp] = getDateRangeTimestamp(start, end);
 
@@ -116,7 +118,7 @@ export const AccountingReportPage = () => {
 
   const containsAnyRole = hasRole(role, ['accountant', 'admin', 'fueler']);
 
-  if (initializedUser && !containsAnyRole)
+  if (initializedUser && !containsAnyRole) {
     return (
       <ErrorAlert
         title={userError}
@@ -127,6 +129,7 @@ export const AccountingReportPage = () => {
         transform='translateX(-50%)'
       />
     );
+  }
 
   return (
     <Box>

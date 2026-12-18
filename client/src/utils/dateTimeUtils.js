@@ -1,5 +1,7 @@
 export const formatDateForAccounting = (date) => {
-  if (!date) return '';
+  if (!date) {
+    return '';
+  }
 
   return date.toLocaleDateString('uk-UA', {
     day: '2-digit',
@@ -13,7 +15,9 @@ export const getCurrentTimestamp = () =>
   Math.floor(new Date().getTime() / 1000);
 
 export const getKyivDateTime = (timestamp) => {
-  if (!timestamp) return '';
+  if (!timestamp) {
+    return '';
+  }
 
   const date = new Date(timestamp * 1000);
 
@@ -35,7 +39,9 @@ export const getKyivDateTime = (timestamp) => {
 };
 
 export const getKyivDateTimeFromGMTMinusTwo = (timestamp) => {
-  if (!timestamp) return '';
+  if (!timestamp) {
+    return '';
+  }
 
   const utcTimestamp = (timestamp + 2 * 60 * 60) * 1000;
 

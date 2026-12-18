@@ -25,7 +25,9 @@ const poolOptions = {
 let pool = null;
 
 const connect = async () => {
-  if (pool) return pool;
+  if (pool) {
+    return pool;
+  }
 
   const newPool = mysql.createPool(poolOptions);
   try {
@@ -42,7 +44,9 @@ const connect = async () => {
 const getConnection = () => connect();
 
 const close = async () => {
-  if (!pool) return;
+  if (!pool) {
+    return;
+  }
 
   const current = pool;
   pool = null;

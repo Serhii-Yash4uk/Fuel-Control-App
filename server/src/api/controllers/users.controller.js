@@ -47,13 +47,15 @@ const createUser = async (req, res) => {
   try {
     const { username, password, role, displayName } = req.body;
 
-    if (!username || !password || !role || !displayName)
+    if (!username || !password || !role || !displayName) {
       return res.status(400).json({
         error: 'Будь ласка, введіть логін, пароль, роль та ім’я.',
       });
+    }
 
-    if (!ROLES.includes(role))
+    if (!ROLES.includes(role)) {
       return res.status(400).json({ error: 'Невідома роль користувача' });
+    }
 
     const connection = await dbTunnel.getConnection();
 

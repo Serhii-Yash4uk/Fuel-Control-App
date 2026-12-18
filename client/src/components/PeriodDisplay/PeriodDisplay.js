@@ -3,7 +3,9 @@ import { Flex, Text } from '@chakra-ui/react';
 import { formatDateForAccounting } from '../../utils';
 
 export const PeriodDisplay = ({ dateRange }) => {
-  if (!dateRange?.[0] || !dateRange?.[1]) return null;
+  if (!dateRange?.[0] || !dateRange?.[1]) {
+    return null;
+  }
 
   return (
     <Flex align='center' justify='flex-start' mb={4} maxW='fit-content' gap={2}>

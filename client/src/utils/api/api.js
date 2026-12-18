@@ -3,12 +3,12 @@ import { API } from './constants';
 
 axios.interceptors.response.use(
   (response) => response,
-  (error) => {
+  async (error) => {
     if (error.response?.data?.logout && localStorage.getItem('token')) {
       localStorage.removeItem('token');
       window.location.reload();
     }
-    return Promise.reject(error);
+    throw error;
   },
 );
 
@@ -32,7 +32,9 @@ export const getUsers = async () => {
 
 export const getUsersInfo = async () => {
   try {
-    if (!localStorage.getItem('token')) return null;
+    if (!localStorage.getItem('token')) {
+      return null;
+    }
 
     const response = await axios.get(API.BASE_URL + '/users/me');
     return response.data;
@@ -41,7 +43,9 @@ export const getUsersInfo = async () => {
     const logout = err.response?.data?.logout;
     const customError = new Error(error || err.message);
 
-    if (logout) customError.logout = logout;
+    if (logout) {
+      customError.logout = logout;
+    }
     throw customError;
   }
 };

@@ -13,13 +13,17 @@ export const useMonthFilter = (
   const [selectedMonth, setSelectedMonth] = useState(initialMonth);
 
   const [startTimestamp, endTimestamp] = useMemo(() => {
-    if (!selectedMonth) return [null, null];
+    if (!selectedMonth) {
+      return [null, null];
+    }
 
     return getMonthTimestamps(selectedMonth);
   }, [selectedMonth]);
 
   const filteredData = useMemo(() => {
-    if (!isDataArray || !selectedMonth) return data;
+    if (!isDataArray || !selectedMonth) {
+      return data;
+    }
 
     return data.filter(
       ({ timestamp }) =>

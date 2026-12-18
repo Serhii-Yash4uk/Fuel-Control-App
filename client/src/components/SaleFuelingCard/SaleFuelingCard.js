@@ -34,7 +34,9 @@ export const SaleFuelingCard = ({
   const handleSave = () => {
     setTouched({ amount: true, driver: true });
 
-    if (isButtonDisabled) return;
+    if (isButtonDisabled) {
+      return;
+    }
 
     onSave({
       ...fueling,

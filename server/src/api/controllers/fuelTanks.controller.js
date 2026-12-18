@@ -22,12 +22,10 @@ const getAllFuelTanksWithConnected = async (_, res) => {
   try {
     const connection = await dbTunnel.getConnection();
 
-    const [[rows], [usedTankRows]] = await Promise.all([
-      connection.query('SELECT * FROM fuel_tanks'),
-      connection.query(
-        'SELECT DISTINCT azs_id FROM fuel_events WHERE azs_id IS NOT NULL',
-      ),
-    ]);
+    const [rows] = await connection.query('SELECT * FROM fuel_tanks');
+    const [usedTankRows] = await connection.query(
+      'SELECT DISTINCT azs_id FROM fuel_events WHERE azs_id IS NOT NULL',
+    );
 
     const tanksWithFuelings = new Set(usedTankRows.map(({ azs_id }) => azs_id));
 
@@ -324,8 +322,9 @@ const getFuelTankStatsWithConnections = async (req, res) => {
       [id],
     );
 
-    if (!mainTankRows.length || !mainTankRows[0].is_main)
+    if (!mainTankRows.length || !mainTankRows[0].is_main) {
       return res.status(404).json({ error: 'Бочку не знайдено' });
+    }
 
     const mainTank = mainTankRows[0];
     const connectedIds = parseConnectedTankIds(mainTank.connected_tank_ids);
@@ -350,17 +349,18 @@ const getFuelTankStatsWithConnections = async (req, res) => {
       connectedTanks = rows;
     }
 
-    const [mainStats, ...connectedStats] = await Promise.all([
-      calculateTankStats(connection, mainTank, {
-        connectedTankIds: connectedIds,
-      }),
-      ...connectedTanks.map((tank) =>
-        calculateTankStats(connection, tank, {
-          connectedTankIds: [mainTank.id],
-          adminCardValue: tank.movingCard,
-        }),
-      ),
-    ]);
+    const mainStats = await calculateTankStats(connection, mainTank, {
+      connectedTankIds: connectedIds,
+    });
+
+    const connectedStats = [];
+    for (const tank of connectedTanks) {
+      const stats = await calculateTankStats(connection, tank, {
+        connectedTankIds: [mainTank.id],
+        adminCardValue: tank.movingCard,
+      });
+      connectedStats.push(stats);
+    }
 
     const [lastPricedReceiptRaw] = await connection.query(
       `SELECT id, timestamp, liters, price_per_liter, last_liters_balance, last_average_price

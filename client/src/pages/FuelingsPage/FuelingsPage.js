@@ -81,7 +81,9 @@ export const FuelingsPage = () => {
 
   const handleEdit = (rowId) => {
     const currentRow = fuelings.find(({ id }) => id === rowId);
-    if (!currentRow) return;
+    if (!currentRow) {
+      return;
+    }
 
     setEditForm({ ...currentRow });
     setIsEditDialogOpen(true);
@@ -102,7 +104,9 @@ export const FuelingsPage = () => {
 
   useEffect(() => {
     const [start, end] = dateRange;
-    if (start && !end) return;
+    if (start && !end) {
+      return;
+    }
 
     const [startTimestamp, endTimestamp] = getDateRangeTimestamp(start, end);
 
@@ -117,7 +121,9 @@ export const FuelingsPage = () => {
   useEffect(() => {
     const maxPage = Math.ceil(filteredTableData.length / pageSize);
 
-    if (currentPage > maxPage) setCurrentPage(maxPage || 1);
+    if (currentPage > maxPage) {
+      setCurrentPage(maxPage || 1);
+    }
   }, [filteredTableData.length, pageSize, currentPage]);
 
   const filteredHeaderItems = hasRole(role, ['fueler', 'accountant'])
@@ -132,7 +138,7 @@ export const FuelingsPage = () => {
 
   const containsAnyRole = hasRole(role, ['accountant', 'admin', 'fueler']);
 
-  if (initializedUser && !containsAnyRole)
+  if (initializedUser && !containsAnyRole) {
     return (
       <ErrorAlert
         title={userError}
@@ -143,6 +149,7 @@ export const FuelingsPage = () => {
         transform='translateX(-50%)'
       />
     );
+  }
 
   return (
     <Box>

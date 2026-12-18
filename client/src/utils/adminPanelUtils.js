@@ -1,6 +1,8 @@
 export const formatLicensePlateJSX = (plate = '') => {
   const match = plate.match(/^([A-Za-z]{2})(\d{4})([A-Za-z]{2})$/);
-  if (!match) return plate;
+  if (!match) {
+    return plate;
+  }
 
   return (
     <span style={{ display: 'inline-flex', alignItems: 'center' }}>

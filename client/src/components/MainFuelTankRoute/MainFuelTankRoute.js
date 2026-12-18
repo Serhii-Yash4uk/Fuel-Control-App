@@ -20,7 +20,9 @@ export const MainFuelTankRoute = ({ children }) => {
   const isLoaded = useSelector(selectFuelTanksLoaded);
   const error = useSelector(selectFuelTanksErrorMessage);
 
-  if (!isLoaded) return null;
+  if (!isLoaded) {
+    return null;
+  }
 
   const redirectId = resolveMainTankRedirect(tanks, id);
 

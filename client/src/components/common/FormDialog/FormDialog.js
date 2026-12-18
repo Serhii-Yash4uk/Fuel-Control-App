@@ -47,13 +47,19 @@ export const FormDialog = ({
       const value = form[key];
 
       if (key === 'limit_liters' || key === 'liters') {
-        if (!value) return CONSTANTS.RequiredField;
-        if (Number(value) <= 0) return CONSTANTS.BiggerThenZeroErr;
+        if (!value) {
+          return CONSTANTS.RequiredField;
+        }
+        if (Number(value) <= 0) {
+          return CONSTANTS.BiggerThenZeroErr;
+        }
         return '';
       }
 
       if (key === 'license_plate') {
-        if (!value) return CONSTANTS.RequiredField;
+        if (!value) {
+          return CONSTANTS.RequiredField;
+        }
 
         const plate = value.trim().toUpperCase();
 
@@ -69,7 +75,9 @@ export const FormDialog = ({
       }
 
       if (headerItem?.required) {
-        if (!value) return CONSTANTS.RequiredField;
+        if (!value) {
+          return CONSTANTS.RequiredField;
+        }
       }
 
       return '';

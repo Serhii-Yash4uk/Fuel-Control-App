@@ -72,20 +72,28 @@ app.use((err, req, res, next) => {
 
 const port = process.env.PORT ? +process.env.PORT : 3001;
 
-database
-  .connect()
-  .then(() => {
+const startServer = async () => {
+  try {
+    await database.connect();
     app.listen(port, () =>
       console.log(`Server is running on http://localhost:${port}`),
     );
-  })
-  .catch((err) => {
+  } catch (err) {
     console.error(err);
     console.log(`Не вдалося запустити сервер: ${err.message}`);
     process.exit(1);
-  });
+  }
+};
 
-const shutdown = () => database.close().finally(() => process.exit());
+startServer();
+
+const shutdown = async () => {
+  try {
+    await database.close();
+  } finally {
+    process.exit();
+  }
+};
 
 process.on('SIGINT', shutdown);
 process.on('SIGTERM', shutdown);

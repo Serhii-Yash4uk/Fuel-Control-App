@@ -7,7 +7,9 @@ const failedAttempts = new Map();
 
 const isLocked = (key) => {
   const entry = failedAttempts.get(key);
-  if (!entry) return false;
+  if (!entry) {
+    return false;
+  }
   if (Date.now() - entry.firstAt > LOCK_WINDOW_MS) {
     failedAttempts.delete(key);
     return false;
@@ -16,7 +18,9 @@ const isLocked = (key) => {
 };
 
 const registerFailure = (key) => {
-  if (failedAttempts.size > 10000) failedAttempts.clear();
+  if (failedAttempts.size > 10000) {
+    failedAttempts.clear();
+  }
   const entry = failedAttempts.get(key);
   if (!entry || Date.now() - entry.firstAt > LOCK_WINDOW_MS) {
     failedAttempts.set(key, { count: 1, firstAt: Date.now() });
@@ -33,16 +37,18 @@ const invalidCredentials = (res) =>
 const login = async (req, res) => {
   const { username, password } = req.body ?? {};
 
-  if (!username || !password)
+  if (!username || !password) {
     return res
       .status(400)
       .json({ error: 'Будь ласка, введіть логін і пароль.' });
+  }
 
   const attemptKey = String(username).toLowerCase();
-  if (isLocked(attemptKey))
+  if (isLocked(attemptKey)) {
     return res.status(429).json({
       error: 'Забагато невдалих спроб входу. Спробуйте пізніше.',
     });
+  }
 
   try {
     const connection = await dbTunnel.getConnection();

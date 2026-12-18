@@ -15,7 +15,9 @@ export const chunkArray = (array, size) => {
 };
 
 export const getFuelTankStatsData = (stats) => {
-  if (!stats || Object.keys(stats).length === 0) return [];
+  if (!stats || Object.keys(stats).length === 0) {
+    return [];
+  }
 
   const { tankCapacity, currentBalance, warningThreshold, averagePrice } =
     stats;

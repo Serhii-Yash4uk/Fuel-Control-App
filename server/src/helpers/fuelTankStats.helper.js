@@ -73,20 +73,19 @@ export const calculateTankStats = async (
     fuelingsParams.push(tankInfo.startTimestampFuelings);
   }
 
-  const [[receiptRows], [fuelings]] = await Promise.all([
-    connection.query(
-      `SELECT SUM(liters) AS totalReceiptsLiters
-       FROM fuel_tanks_receipts
-       WHERE ${receiptsWhere}`,
-      receiptsParams,
-    ),
-    connection.query(
-      `SELECT liters, azs_id, COALESCE(driver_ui, driver) AS driver
-       FROM fuel_events
-       WHERE ${fuelingsWhere}`,
-      fuelingsParams,
-    ),
-  ]);
+  const [receiptRows] = await connection.query(
+    `SELECT SUM(liters) AS totalReceiptsLiters
+     FROM fuel_tanks_receipts
+     WHERE ${receiptsWhere}`,
+    receiptsParams,
+  );
+
+  const [fuelings] = await connection.query(
+    `SELECT liters, azs_id, COALESCE(driver_ui, driver) AS driver
+     FROM fuel_events
+     WHERE ${fuelingsWhere}`,
+    fuelingsParams,
+  );
 
   return computeTankStats({
     tankInfo,
@@ -98,7 +97,9 @@ export const calculateTankStats = async (
 };
 
 export const calculateAveragePrice = (lastPricedReceipt) => {
-  if (!lastPricedReceipt) return 0;
+  if (!lastPricedReceipt) {
+    return 0;
+  }
 
   const liters = Number(lastPricedReceipt.liters) || 0;
   const pricePerLiter = Number(lastPricedReceipt.price_per_liter) || 0;
@@ -106,7 +107,9 @@ export const calculateAveragePrice = (lastPricedReceipt) => {
   const lastAveragePrice = Number(lastPricedReceipt.last_average_price) || 0;
   const totalLiters = liters + lastLitersBalance;
 
-  if (totalLiters <= 0) return pricePerLiter;
+  if (totalLiters <= 0) {
+    return pricePerLiter;
+  }
 
   return (
     (liters * pricePerLiter + lastLitersBalance * lastAveragePrice) /

@@ -57,9 +57,15 @@ export const FuelTankDialog = ({
   const getMovingCardError = (value) =>
     type === 'connected' && !value ? 'Поле обов’язкове' : '';
   const getThresholdError = (value) => {
-    if (value === '' || value === null || value === undefined) return '';
-    if (isNaN(Number(value))) return 'Вкажіть число';
-    if (Number(value) > 50) return 'Максимальне значення - 50';
+    if (value === '' || value === null || value === undefined) {
+      return '';
+    }
+    if (isNaN(Number(value))) {
+      return 'Вкажіть число';
+    }
+    if (Number(value) > 50) {
+      return 'Максимальне значення - 50';
+    }
     return '';
   };
 

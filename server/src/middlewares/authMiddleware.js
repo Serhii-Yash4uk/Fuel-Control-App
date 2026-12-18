@@ -4,8 +4,9 @@ import { verifyToken } from '../helpers/auth.helper.js';
 export const authMiddleware = async (req, res, next) => {
   const authHeader = req.headers.authorization;
   const [scheme, token] = authHeader?.split(' ') ?? [];
-  if (scheme !== 'Bearer' || !token)
+  if (scheme !== 'Bearer' || !token) {
     return res.status(401).json({ error: 'Токен відсутній.' });
+  }
 
   let decoded;
   try {

@@ -89,8 +89,10 @@ export const FuelTankPage = () => {
 
   const refreshStats = () => dispatch(fetchFuelTankStats({ tankId: id }));
 
-  const handleAddReceipt = () => {
-    dispatch(
+  const handleAddReceipt = async () => {
+    closeAddDialog();
+
+    await dispatch(
       createReceiptAsync({
         ...newItemForm,
         tank_id: id,
@@ -102,29 +104,32 @@ export const FuelTankPage = () => {
           ),
         averagePrice: mainTank.averagePrice,
       }),
-    ).then(refreshStats);
-
-    closeAddDialog();
+    );
+    refreshStats();
   };
 
-  const handleDelete = (rId) => {
-    dispatch(deactivateReceiptAsync({ id: rId })).then(refreshStats);
+  const handleDelete = async (rId) => {
+    await dispatch(deactivateReceiptAsync({ id: rId }));
+    refreshStats();
   };
 
-  const handleEdit = () => {
-    dispatch(
+  const handleEdit = async () => {
+    setIsEditDialogOpen(false);
+
+    await dispatch(
       updateReceiptAsync({
         id: editForm.id,
         changes: editForm,
       }),
-    ).then(refreshStats);
-
-    setIsEditDialogOpen(false);
+    );
+    refreshStats();
   };
 
   const handleEditChange = (rowId) => {
     const currentRow = receipts.find(({ id }) => id === rowId);
-    if (!currentRow) return;
+    if (!currentRow) {
+      return;
+    }
 
     setEditForm({ ...currentRow });
     setIsEditDialogOpen(true);
@@ -157,7 +162,7 @@ export const FuelTankPage = () => {
 
   const containsAnyRole = hasRole(role, ['accountant', 'admin', 'fueler']);
 
-  if (initializedUser && !containsAnyRole)
+  if (initializedUser && !containsAnyRole) {
     return (
       <ErrorAlert
         title={userError}
@@ -168,6 +173,7 @@ export const FuelTankPage = () => {
         transform='translateX(-50%)'
       />
     );
+  }
 
   const hasInvalidPrice = receipts?.some((r) => !r.price);
 
